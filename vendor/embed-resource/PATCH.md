@@ -12,5 +12,6 @@
   de cambiar de directorio. Así los argumentos que llegan a GCC no contienen
   espacios y el recurso se escribe igualmente en `OUT_DIR`.
 - **Alcance:** solo afecta la rama GNU/windres; MSVC y LLVM-RC no cambian.
+  `apply_parameters` queda limitada a MSVC, la única rama que todavía la usa.
 - **Revertir:** eliminar la sección `[patch.crates-io]` de `Cargo.toml` y esta
   carpeta. El error de rutas con espacios volverá a aparecer en Windows GNU.

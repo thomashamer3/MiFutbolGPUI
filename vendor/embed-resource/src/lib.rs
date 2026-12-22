@@ -163,6 +163,8 @@ use std::borrow::Cow;
 use toml::Table as TomlTable;
 use std::fmt::{self, Display};
 use std::path::{Path, PathBuf};
+#[cfg(all(target_os = "windows", target_env = "msvc"))]
+use std::process::Command;
 
 
 /// Empty slice, properly-typed for [`compile()`] and `compile_for*()` to mean "no additional parameters".
@@ -582,6 +584,24 @@ fn compile_impl<Ms: AsRef<OsStr>, Mi: IntoIterator<Item = Ms>, Is: AsRef<OsStr>,
         Ok((prefix, out_dir, out_file))
     }
 }
+
+#[cfg(all(target_os = "windows", target_env = "msvc"))]
+fn apply_parameters<'t, Ms: AsRef<OsStr>, Mi: IntoIterator<Item = Ms>, Is: AsRef<OsStr>, Ii: IntoIterator<Item = Is>>(to: &'t mut Command, macro_pref: &str,
+                                                                                                                      include_dir_pref: &str,
+                                                                                                                      parameters: ParameterBundle<Ms,
+                                                                                                                                                  Mi,
+                                                                                                                                                  Is,
+                                                                                                                                                  Ii>)
+                                                                                                                      -> &'t mut Command {
+    for m in parameters.macros {
+        to.arg(macro_pref).arg(m);
+    }
+    for id in parameters.include_dirs {
+        to.arg(include_dir_pref).arg(id);
+    }
+    to
+}
+
 
 /// Find MSVC build tools other than the compiler and linker
 ///
