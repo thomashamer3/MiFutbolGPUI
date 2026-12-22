@@ -1,0 +1,48 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "GPL-3.0-only"
+
+[workspace.dependencies]
+anyhow = "1"
+directories = "6"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+jiff = "1.0.3"
+pbkdf2 = "0.12"
+pretty_assertions = "1"
+rand = "0.8"
+rusqlite = { version = "0.41", features = ["bundled", "backup"] }
+serde_json = "1"
+sha2 = "0.10"
+subtle = "2.6"
+tempfile = "3"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+unicode-width = "0.2"
+ureq = "3.4"
+zeroize = "1.8"
+gpui-kit = "1.0.0"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Parche local de embed-resource 3.0.12: windres recibe `--include-dir <OUT_DIR>`
+# sin escapar del driver GNU y falla si la ruta del proyecto contiene espacios
+# (por ejemplo `Lenguaje C`). Ver vendor/embed-resource/src/lib.rs.
+[patch.crates-io]
+embed-resource = { path = "vendor/embed-resource" }

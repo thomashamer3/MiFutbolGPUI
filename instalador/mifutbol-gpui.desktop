@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=MiFutbolGPUI
+GenericName=Football Manager
+GenericName[es]=Gestor de fútbol
+Comment=Track your football matches, gear and statistics
+Comment[es]=Lleva tus partidos, tu equipamiento y tus estadísticas
+Exec=mifutbol-gpui
+Icon=mifutbol-gpui
+Terminal=false
+Categories=Sports;Database;
+Keywords=football;soccer;estadisticas;torneo;
+StartupWMClass=mifutbol-gpui

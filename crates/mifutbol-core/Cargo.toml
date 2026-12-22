@@ -1,0 +1,30 @@
+[package]
+name = "mifutbol-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Núcleo de dominio, base de datos y servicios de MiFutbol (sin UI)"
+
+[dependencies]
+anyhow.workspace = true
+directories.workspace = true
+image.workspace = true
+jiff.workspace = true
+pbkdf2.workspace = true
+rand.workspace = true
+rusqlite.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+thiserror.workspace = true
+unicode-width.workspace = true
+ureq.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+pretty_assertions.workspace = true
+tempfile.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"
